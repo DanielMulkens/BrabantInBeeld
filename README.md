@@ -6,6 +6,12 @@ Noord-Brabant combines large cities with smaller municipalities and several rece
 
 ## Run on Windows
 
+Double-click **Start Brabant in Beeld.cmd** in the extracted project folder. Install Python 3.11 first. The launcher creates a local virtual environment if needed, installs missing dependencies and opens the dashboard in your browser. Keep the terminal open while using the app. Press Ctrl+C to stop it.
+
+For chat, install Ollama and run `ollama pull qwen3:4b` once. The launcher tries to start the Ollama desktop app from its default Windows location if the service is offline. The dashboard works independently of Ollama.
+
+### Manual setup
+
 Use Python 3.11, Git and a running local installation of Ollama. From the project folder in Command Prompt:
 
 ```cmd
