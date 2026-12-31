@@ -1,0 +1,11 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#252525"
+textColor = "#20221D"
+backgroundColor = "#FAFDF5"
+secondaryBackgroundColor = "#EEF1E9"
+baseRadius = "large"
+buttonRadius = "full"

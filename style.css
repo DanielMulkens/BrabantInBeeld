@@ -1,0 +1,193 @@
+:root { --accent: #ABDCCE; }
+/* Streamlit handles layout and interaction. Keep overrides scoped to public elements. */
+.stMainBlockContainer {
+    max-width: 1280px;
+    padding: 3.8rem clamp(1.15rem, 5vw, 5rem) 4rem;
+}
+.masthead {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #20221d;
+    color: #fafdf5;
+    border-radius: 1.65rem;
+    padding: clamp(1.4rem, 3vw, 2.8rem);
+    margin-bottom: .35rem;
+}
+.masthead h1 {
+    margin: 0;
+    font: 800 clamp(2.6rem, 5.6vw, 5rem)/1.04 Arial, sans-serif;
+    letter-spacing: -.073em;
+    padding: .8rem 0 .65rem;
+    color: inherit;
+}
+.masthead span { color: var(--accent); }
+.masthead p { margin: 0; color: #eef1e9; font-size: 1.05rem; }
+.masthead a {
+    color: #fafdf5;
+    text-decoration: none;
+    font-size: .83rem;
+    font-weight: 600;
+}
+.masthead a:hover { color: var(--accent); text-decoration: underline; }
+.masthead::after {
+    content: "";
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 310 160' fill='none' stroke='%23ABDCCE' stroke-width='14'%3E%3Cpath d='M8 172V124L42 90L76 124V172 M76 172V84L110 50L144 84V172 M144 172V99L178 65L212 99V172 M212 172V45L246 11L280 45V172 M42 172V136 M110 172V96 M178 172V111 M246 172V57'/%3E%3C/svg%3E") bottom right / contain no-repeat;
+    aspect-ratio: 310 / 160;
+    position: absolute;
+    bottom: -1px;
+    right: -2%;
+    width: 34%;
+    z-index: -1;
+}
+.stApp h3 {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    font-weight: 750;
+}
+.stMetric {
+    background: #eef1e9;
+    border-radius: 1.25rem;
+    padding: 1.2rem 1.5rem;
+    font-variant-numeric: tabular-nums;
+}
+.stColumn:first-child .stMetric { background: var(--accent); }
+.stMetric [data-testid="stMetricValue"] {
+    font-size: clamp(1.65rem, 3.3vw, 3.1rem);
+    font-weight: 650;
+    letter-spacing: -.05em;
+}
+.stMainBlockContainer:has(.st-key-talk) {
+    max-width: 1150px;
+    padding-bottom: 1.5rem;
+}
+.stApp:has(.st-key-talk) .masthead { padding: 1.15rem 1.65rem; }
+.stApp:has(.st-key-talk) .masthead h1 { font-size: 2rem; padding: 0; }
+.stApp:has(.st-key-talk) .masthead p,
+.stApp:has(.st-key-talk) .masthead a { display: none; }
+.stApp:has(.st-key-talk) .masthead::after { width: 9rem; right: 1rem; }
+.st-key-talk {
+    border: 1px solid #dce3da;
+    border-radius: 1.55rem;
+    padding: 0;
+    background: white;
+    box-shadow: 0 12px 40px #20221d09;
+    overflow: hidden;
+}
+.st-key-chat_header {
+    padding: 1rem 1.6rem;
+    border-bottom: 1px solid #e6ebe4;
+    background: #f5f8f2;
+}
+.chat-title { font-size: 1.18rem; font-weight: 720; letter-spacing: -.03em; }
+.chat-title small {
+    display: block;
+    font-weight: 400;
+    font-size: .79rem;
+    letter-spacing: normal;
+    color: #52635c;
+}
+.st-key-reset_chat button { background: white; }
+.st-key-talk { --chat-height: clamp(310px, calc(100dvh - 28rem), 680px); }
+.st-key-talk [data-testid="stLayoutWrapper"]:has(> .st-key-history),
+.st-key-talk .st-key-history {
+    height: var(--chat-height);
+    min-height: var(--chat-height);
+    max-height: var(--chat-height);
+    flex-basis: var(--chat-height);
+}
+.st-key-talk .st-key-history {
+    padding: .5rem 1.8rem;
+    scrollbar-width: thin;
+    scrollbar-color: #b6c8c0 transparent;
+}
+.welcome {
+    text-align: center;
+    padding-top: clamp(1rem, calc(var(--chat-height) / 2 - 6rem), 15rem);
+}
+.welcome .chat-symbol {
+    margin: 0 auto 1.25rem;
+    width: 3.4rem;
+    line-height: 3rem;
+    border-radius: 1.3rem 1.3rem 1.3rem .2rem;
+    background: var(--accent);
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+}
+.st-key-talk .welcome h2 {
+    margin: 0;
+    padding: 0;
+    letter-spacing: -.055em;
+    font-size: clamp(1.7rem, 3.3vw, 2.8rem);
+    font-weight: 750;
+}
+.welcome p { color: #53625a; margin: .45rem auto .7rem; }
+.my-question {
+    width: fit-content;
+    max-width: 82%;
+    margin: .3rem 0 .3rem auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: .8rem 1.2rem;
+    border-radius: 1.25rem 1.25rem .25rem 1.25rem;
+    background: #20221d;
+    color: white;
+}
+.st-key-history .stChatMessage { background: transparent; padding: 0; }
+.st-key-history .stChatMessage [data-testid="stChatMessageAvatarAssistant"] {
+    background: var(--accent);
+    color: #20221d;
+}
+.st-key-composer { padding: 0 1.5rem 1.45rem; }
+.st-key-composer .stChatInput > div {
+    background: #f5f8f2;
+    border: 1px solid #b7c9c1;
+    border-radius: 1.35rem;
+    padding: .65rem .85rem;
+}
+.st-key-composer .stChatInput > div:focus-within {
+    background: white;
+    border-color: #356961;
+    box-shadow: 0 0 0 3px #abdcce66;
+}
+.st-key-composer textarea { font-size: 1.05rem; max-height: 7rem; }
+.st-key-composer textarea::placeholder { color: #52635c; }
+.st-key-composer button[data-testid="stChatInputSubmitButton"] {
+    background: #20221d;
+    color: white;
+    border-radius: 50%;
+    width: 2.6rem;
+    height: 2.6rem;
+}
+.st-key-composer button[data-testid="stChatInputSubmitButton"]:disabled {
+    background: var(--accent);
+    color: #20221d;
+    opacity: 1;
+}
+.stChatMessage a { color: #29584F; }
+.stChatMessage p { overflow-wrap: anywhere; }
+.stChatMessage table {
+    font-variant-numeric: tabular-nums;
+    width: min(100%, 32rem);
+    background: #fafdf5;
+}
+.stChatMessage th { background: var(--accent); color: #20221d; }
+.stButton button:hover { background: var(--accent); color: #20221d; }
+@media (max-width: 740px) {
+    .stApp:has(.st-key-talk) .masthead { padding: .9rem 1rem; }
+    .stApp:has(.st-key-talk) .masthead h1 { font-size: 1.55rem; }
+    .stApp:has(.st-key-talk) .masthead::after { width: 4.5rem; right: .5rem; }
+    .st-key-chat_header { padding: .75rem; gap: .35rem; }
+    .st-key-reset_chat button { padding: .35rem .7rem; }
+    .st-key-talk { --chat-height: max(325px, calc(100dvh - 24rem)); }
+    .st-key-history { padding: .25rem .75rem; }
+    .welcome { padding-top: 1rem; }
+    .welcome .chat-symbol { margin-bottom: .6rem; }
+    .welcome p { font-size: .9rem; margin-bottom: 0; }
+    .st-key-composer { padding: 0 .75rem .75rem; }
+    .st-key-composer .stChatInput > div { padding: .5rem; }
+    .masthead::after { width: 88px; right: 20px; bottom: auto; top: 0; transform: rotate(180deg); }
+    .masthead h1 { padding-top: 1.6rem; }
+    .stMetric { padding: .75rem 1.1rem; }
+}
